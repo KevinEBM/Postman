@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: carros-api
+
+  r2dbc:
+    url: r2dbc:pool:mysql://localhost:3306/carrosdb
+    username: root
+    password: tu_password
+    pool:
+      initial-size: 5
+      max-size: 20
+
+  # Inicialización de scripts SQL (opcional). Si falla, ejecuta manualmente en MySQL.
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+logging:
+  level:
+    org.springframework.r2dbc.core: DEBUG
+    io.asyncer.mysql: INFO
